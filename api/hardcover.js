@@ -8,11 +8,12 @@ export default async function handler(req, res) {
     const limit = 30;
     const offset = Number(page) * limit;
     
-    const orderBy =
-      sort === "rating"
-        ? { rating: "desc" }
-        : { created_at: "desc" };
-
+    let orderBy = [{ last_read_date: "desc_nulls_last" }];
+    if (sort === "rating") {
+      orderBy = [{ rating: "desc_nulls_last" }];
+    } else if (sort === "read") {
+      orderBy = [{ last_read_date: "desc_nulls_last" }];
+    }
     const statusId = sort === "current" ? 2 : 3;
 
     const query = `
@@ -32,6 +33,7 @@ export default async function handler(req, res) {
             order_by: $orderBy
           ) {
           rating
+          last_read_date
 
           book {
             id
@@ -75,10 +77,7 @@ export default async function handler(req, res) {
             limit,
             offset,
             statusId,
-            orderBy:
-              sort === "rating"
-                ? { rating: "desc" }
-                : { created_at: "desc" }
+            orderBy
           },
         }),
       }
