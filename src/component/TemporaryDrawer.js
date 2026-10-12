@@ -46,7 +46,7 @@ const darkTheme = createTheme({
 const NAV_ITEMS = [
   "Home",
   "Features",
-  "Gallery",
+  "Photos",
   "Books",
   "Movies",
   "Food",
@@ -61,7 +61,7 @@ const ICON_MAP = {
   Spotify: <MusicNoteIcon />,
   Books: <BookIcon />,
   Movies: <TheatersIcon />,
-  Gallery: <CameraRollIcon />,
+  Photos: <CameraRollIcon />,
   Food: <RestaurantIcon />,
   Image: <ImageIcon />,
   Object: <ImageSearchIcon />,
