@@ -505,7 +505,7 @@ export default function Gallery() {
         <>
           <div className="gallery-topbar">
             <h2 className="gallery-heading">
-              Gallery
+              Photos
             </h2>
 
             <div className="city-filter">
@@ -682,7 +682,7 @@ export default function Gallery() {
                   className="grid-img"
                   loading={i < 6 ? "eager" : "lazy"}
                   onClick={() => handleOpen(p)}
-                  whileHover={{ scale: 1.03, opacity: 0.8 }}
+                  //whileHover={{ scale: 1.03, opacity: 0.8 }}
                   style={{
                     visibility: active?.src === p.src ? "hidden" : "visible"
                   }}
