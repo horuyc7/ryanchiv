@@ -144,7 +144,7 @@ export default function App() {
             <Routes>
                 <Route path="/" element={<Dashboard />} />
                 <Route path="/features" element={<FeaturesCard />} />
-                <Route path="/gallery" element={<Gallery />} />
+                <Route path="/photos" element={<Gallery />} />
                 <Route path="/movies" element={<Movies />} />
                 <Route path="/books/" element={<Books />} />
                 <Route path="/spotify/*" element={<SpotifyDashboard />} />
