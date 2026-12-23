@@ -49,7 +49,7 @@ const NAV_ITEMS = [
   "Photos",
   "Books",
   "Movies",
-  "Food",
+  //"Food",
   "Spotify",
   "Image",
   "Object",
@@ -62,7 +62,7 @@ const ICON_MAP = {
   Books: <BookIcon />,
   Movies: <TheatersIcon />,
   Photos: <CameraRollIcon />,
-  Food: <RestaurantIcon />,
+  //Food: <RestaurantIcon />,
   Image: <ImageIcon />,
   Object: <ImageSearchIcon />,
 };
