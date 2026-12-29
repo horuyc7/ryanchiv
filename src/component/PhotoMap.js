@@ -6,6 +6,7 @@ import {
   useMap,
 } from "react-leaflet";
 
+import posthog from "posthog-js";
 import L from "leaflet";
 import { useEffect, useMemo, useState } from "react";
 
@@ -169,7 +170,17 @@ export default function PhotoMap({
             key={photo.public_id || index}
             position={[photo.latitude, photo.longitude]}
             eventHandlers={{
-              click: () => setActivePublicId(photo.public_id),
+              click: () => {
+                setActivePublicId(photo.public_id);
+
+                posthog.capture("photo_map_marker_clicked", {
+                  public_id: photo.public_id,
+                  album: photo.album,
+                  city: photo.city || "",
+                  caption: photo.caption || "",
+                  favorite: photo.favorite || false,
+                });
+              },
             }}
           >
             <Popup
