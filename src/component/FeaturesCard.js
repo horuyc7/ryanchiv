@@ -6,16 +6,16 @@ const FEATURES = [
     completed: false,
   },
   {
-    text: "Clean up code",
-    completed: false,
-  },
-  {
-    text: "Refactor",
-    completed: false,
-  },
-  {
     text: "Make artists/tracks recommendation more specific",
     completed: false,
+  },
+  {
+    text: "Add map to photos",
+    completed: true,
+  },
+  {
+    text: "Clean up code",
+    completed: true,
   },
   {
     text: "Add photo filters to gallery",
