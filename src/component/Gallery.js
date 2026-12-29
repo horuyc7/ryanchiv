@@ -386,7 +386,7 @@ export default function Gallery() {
       );
 
       const data = await res.json();
-      
+
       const selectedAlbumData = Array.isArray(data)
         ? data.find((item) => item.album === albumId)
         : data;
@@ -523,6 +523,34 @@ export default function Gallery() {
             <h2 className="gallery-heading">
               Photos
             </h2>
+
+            <button
+              className="all-map-btn"
+              onClick={() => {
+                setActive(null);
+                setActiveAlbum({
+                  title: "All Photos",
+                  album: "all",
+                });
+                setMapError("");
+                setViewMode("map");
+              }}
+            >
+              <svg
+                width="14"
+                height="14"
+                viewBox="2 0 26 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z" />
+                <path d="M9 3v15M15 6v15" />
+              </svg>
+              Map
+            </button>
           </div>
 
 
