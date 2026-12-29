@@ -130,6 +130,24 @@
   color: #bbf3d1;
 }
 
+.all-map-btn {
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 100;
+
+  background-color: #121212;
+  color: #bbf3d1;
+  border-color: #ffffff00;
+  border-radius: 8px;
+  font-size: 22px;
+}
+
+.all-map-btn:hover {
+  background-color: #491e07;
+  color: #a7dbbc;
+  cursor: pointer;
+}
+
 .view-toggle {
   display: flex;
   justify-content: center;

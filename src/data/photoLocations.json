@@ -459,7 +459,7 @@
   {
     "public_id": "DSCF0057_jyu2xx",
     "album": "26rerun",
-    "city": "富士���田",
+    "city": "富士吉田",
     "location": "35.5238995962454, 138.74749217806433",
     "tags": "style:color;orientation:portrait;mood:",
     "favorite": false
@@ -6255,6 +6255,7 @@
   {
     "public_id": "DSCF1200_sicw3v",
     "album": "jul26",
+    "city": "battambang",
     "location": "13.094814938422527, 103.19868716587715",
     "tags": "style:bw;orientation:portrait;mood:",
     "favorite": true
@@ -7589,6 +7590,47 @@
     "favorite": false
   },
   {
+    "public_id": "IMG_5147_ufl6qc",
+    "album": "hawaii24",
+    "city": "honolulu",
+    "location": "21.579356818641863, -158.23885267015984",
+    "tags": "style:color;orientation:portrait;mood:",
+    "favorite": false
+  },
+  {
+    "public_id": "IMG_5173_qcg11v",
+    "album": "hawaii24",
+    "city": "honolulu",
+    "location": "21.36717268469987, -157.79319053810886",
+    "tags": "style:color;orientation:portrait;mood:",
+    "favorite": false
+  },
+  {
+    "public_id": "IMG_5133_rosoj8",
+    "album": "hawaii24",
+    "alt": "https://open.spotify.com/track/44hqFxUWsADWewEJELnncj?si=0b53db71a1e14771",
+    "city": "honolulu",
+    "location": "21.579441168769645, -158.23935653629056",
+    "tags": "style:color;orientation:portrait;mood:",
+    "favorite": true
+  },
+  {
+    "public_id": "IMG_5102_ju1one",
+    "album": "hawaii24",
+    "city": "honolulu",
+    "location": "21.651074238727062, -158.06201271718916",
+    "tags": "style:color;orientation:portrait;mood:",
+    "favorite": false
+  },
+  {
+    "public_id": "IMG_5091_i1nkqp",
+    "album": "hawaii24",
+    "city": "honolulu",
+    "location": "21.51676589239178, -157.86779312069157",
+    "tags": "style:color;orientation:landscape;mood:",
+    "favorite": false
+  },
+  {
     "public_id": "DSCN0863_ty2qfy",
     "album": "may26",
     "city": "battambang",
@@ -7672,6 +7714,32 @@
     "location": "13.097852567488651, 103.1952586510573",
     "tags": "style:color;orientation:portrait;mood:",
     "favorite": false
+  },
+  {
+    "public_id": "DSCF3584_esydi6",
+    "album": "hawaii24",
+    "alt": "https://open.spotify.com/track/0Gl9pXfGTU8eAnEbcka6AV?si=e1649afff71b40c9",
+    "city": "honolulu",
+    "location": "21.43089538022272, -157.83179370159482",
+    "tags": "style:color;orientation:landscape;mood:",
+    "favorite": false
+  },
+  {
+    "public_id": "IMG_4999_tblc11",
+    "album": "hawaii24",
+    "city": "honolulu",
+    "location": "21.26782255354942, -157.83009854372528",
+    "tags": "style:color;orientation:landscape;mood:",
+    "favorite": true
+  },
+  {
+    "public_id": "IMG_5493_wqphe1",
+    "album": "hawaii24",
+    "alt": "https://open.spotify.com/track/1z4Ruz3ecnINTOQJpi8qMk?si=c6e9bad145e746df",
+    "city": "honolulu",
+    "location": "21.3134334774456, -157.8228818363537",
+    "tags": "style:color;orientation:landscape;mood:",
+    "favorite": true
   },
   {
     "public_id": "DSCN0741_ajmu1c",
