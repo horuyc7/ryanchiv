@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { createPortal } from "react-dom";
 import ColorThief from "color-thief-browser";
 import Loading from "./LoadingCircle";
+import PhotoMap from "./PhotoMap";
 import { useRef } from "react";
 import {
   FormControl,
@@ -110,6 +111,11 @@ export default function Gallery() {
   const isInitialRender = useRef(true);
 
   const [feedReadyIndex, setFeedReadyIndex] = useState(-1);
+
+  const [mappedPhotos, setMappedPhotos] = useState([]);
+  const [mapLoading, setMapLoading] = useState(false);
+  const [mapLoaded, setMapLoaded] = useState(false);
+  const [mapError, setMapError] = useState("");
 
   const parseTags = (tagString = "") => {
     const map = {};
@@ -360,10 +366,19 @@ export default function Gallery() {
 
     setLoadingAlbum(true);
     setActiveAlbum(album);
+
+    setFilters({
+      style: "all",
+      orientation: "all",
+      mood: "all",
+      sort: "random",
+    });
+
     setPhotosData([]);
     setShuffledPhotos([]);
     setVisibleCount(20);
     setFeedIndex(0);
+
 
     try {
       const res = await fetch(
@@ -371,11 +386,12 @@ export default function Gallery() {
       );
 
       const data = await res.json();
+      
+      const selectedAlbumData = Array.isArray(data)
+        ? data.find((item) => item.album === albumId)
+        : data;
 
-      const photos =
-        data?.photos ??
-        (Array.isArray(data) ? data?.[0]?.photos : []) ??
-        [];
+      const photos = selectedAlbumData?.photos || [];
 
       const cleanPhotos = Array.isArray(photos) ? photos : [];
 
@@ -550,6 +566,13 @@ export default function Gallery() {
                 setActiveAlbum(null);
                 setPhotosData([]);
                 setActive(null);
+
+                setMappedPhotos([]);
+                setMapLoaded(false);
+                setMapLoading(false);
+                setMapError("");
+
+                setViewMode("grid");
               }}
             >
               ← Back
@@ -572,10 +595,6 @@ export default function Gallery() {
             <button
               className={viewMode === "grid" ? "active" : ""}
               onClick={() => {
-                posthog.capture("grid_mode_entered", {
-                  album: activeAlbum?.title,
-                });
-
                 setViewMode("grid");
               }}
             >
@@ -594,9 +613,25 @@ export default function Gallery() {
             >
               Story
             </button>
+
+            <button
+              className={viewMode === "map" ? "active" : ""}
+              onClick={() => {
+                setMapError("");
+                setViewMode("map");
+              }}
+            >
+              Map
+            </button>
+
           </div>
 
-          {loadingAlbum && <div className="gallery-loading"><Loading /></div>}
+          {loadingAlbum && viewMode !== "map" && (
+            <div className="gallery-loading">
+              <Loading />
+            </div>
+          )}
+
 
           {viewMode === "grid" && (
             <div className="grid">
@@ -715,6 +750,16 @@ export default function Gallery() {
           </Menu>
 
         </>
+      )}
+
+      {activeAlbum && viewMode === "map" && (
+        <div className="map-view">
+          <PhotoMap
+            album={activeAlbum.album}
+            onPhotoClick={handleOpen}
+            getPhotoUrl={(photo) => cloudinaryUrl(photo.src, 400)}
+          />
+        </div>
       )}
 
       {viewMode === "feed" && photosData?.length > 0 && (
