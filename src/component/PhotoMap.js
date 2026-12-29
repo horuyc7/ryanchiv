@@ -63,6 +63,7 @@ export default function PhotoMap({
   getPhotoUrl,
 }) {
   const [activePublicId, setActivePublicId] = useState(null);
+  const [loadedIds, setLoadedIds] = useState({});
 
   useEffect(() => {
     setActivePublicId(null);
@@ -179,11 +180,22 @@ export default function PhotoMap({
             >
               <div className="map-photo-popup">
                 {activePublicId === photo.public_id && (
-                  <img
-                    src={resolveImageUrl(photo)}
-                    alt={photo.caption || photo.city || "Photograph"}
-                    onClick={() => onPhotoClick?.(photo)}
-                  />
+                  <>
+                    {!loadedIds[photo.public_id] && (
+                      <div className="map-photo-loading">
+                        {photo.caption || photo.city || "Loading..."}
+                      </div>
+                    )}
+                    <img
+                      src={resolveImageUrl(photo)}
+                      alt={photo.caption || photo.city || "Photograph"}
+                      className={loadedIds[photo.public_id] ? "is-loaded" : "is-loading"}
+                      onLoad={() =>
+                        setLoadedIds((prev) => ({ ...prev, [photo.public_id]: true }))
+                      }
+                      onClick={() => onPhotoClick?.(photo)}
+                    />
+                  </>
                 )}
               </div>
             </Popup>
